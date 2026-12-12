@@ -16,3 +16,14 @@
 生成点评时，必要的比赛统计和事件摘要发送到你配置的 AI 服务。API 密钥由你自行填写，保存在本机 Windows 凭据管理器。公开版使用独立的设置与缓存目录 `%LOCALAPPDATA%\DotaReplayPet3Public`。
 
 这是 Dota 2 社区同人项目。游戏图标和商标归原权利人所有，第三方许可与音效署名见压缩包中的 `Licenses` 目录。
+
+## 从源码构建
+
+在 Windows x64 上使用 Go 1.25 或更新版本与 PowerShell。进入仓库目录后运行下面的命令。
+
+```powershell
+go test ./...
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+便携 ZIP 生成在 `dist`。默认构建使用公开版的独立本机设置与凭据。测试方法见 [TESTING.md](TESTING.md)，资源来源与生成方法见 [ASSETS.md](ASSETS.md)。

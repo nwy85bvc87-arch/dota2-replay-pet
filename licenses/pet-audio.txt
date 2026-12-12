@@ -1,0 +1,24 @@
+Dota2 Replay Pet · sound effects
+
+The original synthesized sound effects made by cmd/petsounds are dedicated
+to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+awards-roll.wav was arranged and edited from VSCO 2 Community Edition
+snare recordings by Versilian Studios under CC0 1.0.
+https://versilian-studios.com/vsco-community/
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e
+
+awards-reveal.wav uses "Tada Fanfare A" by plasterbrain, released under
+CC0 1.0 on Freesound. The source was the copy supplied by the user. The
+program asset trims silence, adjusts the gain, fades the tail, and mixes
+the program's original score chimes beneath it.
+https://freesound.org/people/plasterbrain/sounds/397355/
+
+FFmpeg is an optional development tool for regenerating these WAV assets.
+The reference generation used FFmpeg 7.1, Windows x64 Gyan essentials build
+from imageio-ffmpeg 0.6.0. That FFmpeg build is distributed upstream under
+the GNU General Public License, version 3 or later. FFmpeg is not bundled,
+linked, or called by the application.
+https://ffmpeg.org/legal.html
+https://pypi.org/project/imageio-ffmpeg/0.6.0/

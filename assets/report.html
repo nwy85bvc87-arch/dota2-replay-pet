@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>看录像抓大处</title>
+<style>
+:root{--bg:#090d14;--card:#111823;--lower:#0c121c;--ink:#eef1f6;--mute:#a0adbe;--line:#283343;--gold:#f3be64;--green:#70e2a5;--red:#ff8b80;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 76% -8%,#352323 0,transparent 45rem),var(--bg);line-height:1.55}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:#182231;border-radius:8px;padding:7px 12px}button:hover,button:focus-visible{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button[aria-pressed=true]{background:#30291e;border-color:#8b6e41;color:var(--gold)}
+main{width:min(1224px,calc(100% - 48px));margin:auto;padding:29px 0 35px}.top,.band,.heading,.result,.roster,.charttop,.viewtools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.top{padding:0 2px 16px;border-bottom:1px solid #394050}.brand{color:var(--gold);font-weight:750;letter-spacing:.1em}.sub,.muted{color:var(--mute)}.top-right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.top-right button{font-size:.82rem}.band{margin:22px 0 14px;color:var(--mute);font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 11px;border:1px solid #3b4657;border-radius:30px;background:#1b2330;color:#bac5d3;font-size:.87rem}.rad{color:var(--green)}.dire{color:var(--red)}.gold{color:var(--gold)}.tag.rad{border-color:#35644d;background:#18372d}.tag.dire{border-color:#704039;background:#392626}.score{font-size:1.22rem;font-weight:700;letter-spacing:.055em}.card{background:var(--card);border:1px solid var(--line);border-radius:15px}.hero{background:linear-gradient(100deg,#182231,#101620 60%);padding:22px}.identity{display:flex;align-items:center;gap:20px}.portrait,.item{object-fit:cover;background:#202c3b;border:1px solid #48505c;border-radius:7px;vertical-align:middle}.portrait{width:57px;aspect-ratio:1.78}.hero .portrait{width:126px;border-color:#947045;border-radius:11px}.initial{display:inline-grid;place-items:center;font-size:.76rem;color:var(--mute)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.2;letter-spacing:.02em}h2{font-size:1.29rem}h3{font-size:1.0rem}.identtags{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px}.hero-bottom{display:flex;gap:14px;align-items:stretch;margin-top:19px}.stats{background:var(--lower);border:1px solid var(--line);border-radius:11px;display:grid;grid-template-columns:repeat(7,1fr);flex:1;padding:9px 2px}.stat{padding:3px 10px;border-right:1px solid var(--line);min-width:0}.stat:last-child{border:0}.stat small{display:block;color:var(--mute);font-size:.71rem;white-space:nowrap}.stat strong{display:block;font-size:1.04rem;font-variant-numeric:tabular-nums;white-space:nowrap}.kit{background:var(--lower);border:1px solid var(--line);border-radius:11px;padding:8px;display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap}.item{width:30px;aspect-ratio:1.37}.hero .item{width:36px}.empty{border-style:dashed}.itemtext{width:auto;max-width:84px;padding:0 4px;overflow:hidden;white-space:nowrap}.identity-note,.notice{margin-top:11px;color:var(--mute);font-size:.83rem}.notice{border-left:2px solid var(--gold);padding:7px 11px;background:#262219;color:#e9c891;border-radius:3px}.roster{border-top:1px solid var(--line);margin-top:17px;padding-top:14px}.roster div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.roster b{margin-right:5px;font-size:.82rem}.roster .portrait{width:43px}.roster .selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.section{padding:18px;margin-top:23px}.heading{margin:0 0 13px}.heading .muted,.charttop output,.chartNote{font-size:.84rem}.chartbox{background:var(--lower);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,.viewtools button{font-size:.79rem;padding:4px 9px}.chart{width:100%;height:225px;position:relative;margin-top:7px}.chart svg{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}.chart text{fill:#a8b4c4;font:11px "Segoe UI",sans-serif}.chartline{fill:none;stroke:#e2e9f5;stroke-width:2.1;vector-effect:non-scaling-stroke}.scrubber{width:100%;accent-color:var(--gold);display:block;margin:8px 0}.chartNote{color:var(--mute);min-height:1.25em}.teamtitle{display:flex;justify-content:space-between;font-weight:700;margin:18px 0 6px}.teamtitle span:last-child{font-size:.81rem;color:var(--mute);font-weight:500}.tablewrap{overflow-x:auto}table{width:100%;table-layout:auto;border-collapse:separate;border-spacing:0 4px;min-width:692px}thead{color:var(--mute);font-size:.78rem;text-align:left}th{padding:3px 10px}td{background:var(--lower);padding:7px 10px;border-top:1px solid #202b38;border-bottom:1px solid #202b38;font-size:.86rem;font-variant-numeric:tabular-nums}td:first-child{border-radius:9px 0 0 9px;border-left:3px solid var(--green);white-space:nowrap}table.dire-table td:first-child{border-left-color:var(--red)}td:last-child{border-radius:0 9px 9px 0;border-right:1px solid #202b38}.myrow td{background:#2b281f;border-color:#7b6339}.myrow td:first-child{border-left-color:var(--gold)!important}.pname{margin-left:7px;font-weight:650;color:var(--ink)}.pname small{margin-left:5px;color:var(--mute);font-weight:450}.me{font-size:.69rem;color:#1c1711;background:var(--gold);display:inline-block;padding:1px 4px;margin-left:5px;border-radius:4px}.rowkit{display:flex;gap:3px;min-width:100px;flex-wrap:wrap}.rowkit .item{width:25px}.rowkit .itemtext{width:auto}
+.timeline{margin-top:15px}.eventlist{height:245px;overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px;overscroll-behavior:contain}.eventlist button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #202b38;border-radius:0;background:#101824;padding:8px 11px;font-size:.82rem}.eventlist button:hover,.eventlist button:focus-visible,.eventlist button[aria-current=true]{background:#30291e}.eventlist time,.cite{color:var(--gold);font-variant-numeric:tabular-nums}.eventlist p{padding:12px;color:var(--mute)}.badge{color:var(--mute);flex:0 0 3.4em}.coaching{display:grid;grid-template-columns:1fr 1.32fr;gap:13px}.reviewcard{background:var(--lower);border:1px solid var(--line);border-radius:11px;padding:14px}.reviewcard .summary{margin:.6em 0 1em}.rating{font-size:2.2rem;color:var(--gold);line-height:1.2;font-weight:780;margin:7px 0}.rating small{font-size:.9rem;color:var(--mute)}.metric{margin-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:.84rem}.metric:last-child{border:0;padding-bottom:0}.metric-title{display:flex;justify-content:space-between}.meter{height:4px;background:#2d3540;border-radius:8px;margin:5px 0 7px}.meter span{display:block;background:var(--gold);height:100%;border-radius:8px}.reviewcard li{margin:.4em 0}.reviewcard ul,.reviewcard ol{padding-left:1.5em;margin:.3em 0 1em;font-size:.9rem}.cite{display:inline-block;font-size:.75rem;padding:1px 5px;margin:2px 4px;background:#221e17}.foot{margin:21px 2px 0;font-size:.77rem;color:var(--mute);max-width:95ch}
+@media(max-width:975px){.hero-bottom{flex-wrap:wrap}.stats{flex-basis:100%}.hero .kit{justify-content:flex-start}}@media(max-width:620px){main{width:calc(100% - 24px);padding-top:16px}.hero,.section{padding:12px}.hero .portrait{width:84px}.identity{gap:10px}.stats{grid-template-columns:repeat(3,1fr);row-gap:5px}.stat:nth-child(3n){border-right:0}.stat strong{font-size:.94rem}.roster .portrait{width:35px}.chartbox{padding:8px}.chart{height:176px}.coaching{grid-template-columns:1fr}.top-right{gap:8px}.teamtitle{margin-top:13px}.eventlist{height:204px}.tag{font-size:.75rem;padding:2px 7px}}
+.chart-layout.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(174px,208px);align-items:start;gap:14px;margin-top:10px}
+.hero-layout .chart{height:314px;margin:0}
+#chart-view[hidden],#hero-legend[hidden],#hero-values[hidden]{display:none}
+#hero-values{background:#131d2a;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+#hero-value-title{display:block;color:var(--mute);font-size:.76rem;margin-bottom:5px}
+#hero-values-list{list-style:none;padding:0;margin:0}
+#hero-values-list li{display:grid;grid-template-columns:6px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:24px;font-size:.78rem;font-variant-numeric:tabular-nums}
+#hero-values-list li+li{border-top:1px solid #263243}#hero-values-list li.is-focused{background:#253143}
+.hero-series-key{width:6px;height:6px;border-radius:50%;background:var(--series)}
+.hero-value-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-value-number{font-weight:650}.hero-value-number.muted{font-weight:400}
+#hero-legend{display:flex;flex-wrap:wrap;gap:7px 19px;margin:8px 0}
+.hero-team-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.hero-team-legend b{font-size:.76rem;margin-right:3px}
+.hero-team-legend button{display:inline-flex;align-items:center;gap:5px;border-color:transparent;background:#172130;padding:4px 6px;font-size:.75rem}
+.hero-team-legend button:hover,.hero-team-legend button:focus-visible,.hero-team-legend button[aria-pressed=true]{border-color:var(--series)}
+.hero-team-legend button[aria-pressed=true]{background:#242b36;color:var(--ink)}
+.hero-team-legend .portrait{width:22px;border-radius:3px}
+.hero-series{stroke:var(--series);stroke-width:1.55;fill:none;vector-effect:non-scaling-stroke}
+.hero-series.is-focused{stroke-width:2.9}.hero-series.is-dimmed,.hero-sample.is-dimmed{opacity:.28}
+.hero-series,.hero-sample{pointer-events:none}
+@media(max-width:740px){
+  .chart-layout.hero-layout{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hero-layout .chart{height:218px}
+  #hero-values-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  #hero-values-list li+li{border:0}
+}
+.party-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.party-overview .hero{min-width:0;border-top:3px solid var(--rank)}
+.party-overview .hero .portrait{width:104px}
+.party-overview .hero-bottom{flex-wrap:wrap}
+.party-overview .stats{flex-basis:100%;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}
+.party-overview .stat:nth-child(4n){border-right:0}
+.party-overview .kit{justify-content:flex-start;padding:6px}
+.party-high{--rank:#93e7bc}.party-low{--rank:#ff9b8d}
+.party-role{display:block;font-size:.79rem;font-weight:700;color:var(--rank);margin-bottom:10px}
+.party-overview>.notice{grid-column:1/-1}
+.party-review{display:grid;grid-template-columns:minmax(176px,.65fr) minmax(0,1.6fr);margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--lower)}
+.party-score{padding:18px;background:#172130;border-left:3px solid var(--rank)}
+.party-score .rating{font-size:clamp(2.8rem,6vw,4.7rem);color:var(--rank);margin:12px 0 17px}
+.party-score .metric:first-of-type{margin-top:0}
+.party-score .meter span{background:var(--rank)}
+.party-notes{padding:17px 20px;min-width:0;overflow-wrap:anywhere}
+.party-notes h3:not(:first-child){margin-top:15px;color:var(--rank)}
+.party-notes p{margin-top:5px;font-size:.92rem;white-space:pre-line}
+.party-notes ul,.party-notes ol{margin:5px 0 0;padding-left:1.35rem;font-size:.9rem}
+.party-notes li+li{margin-top:7px}
+.party-rank{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+.party-rank summary{color:var(--mute);cursor:pointer;font-size:.87rem}
+.party-rank ol{padding-left:1.5rem;margin:6px 0 0;font-size:.86rem}.party-rank li strong{margin-left:.7em}
+.rank-badge{color:var(--rank);font-size:.72rem;margin-left:.5em}
+@media(max-width:700px){.party-overview{grid-template-columns:minmax(0,1fr)}.party-overview .hero .portrait{width:84px}.party-review{grid-template-columns:minmax(0,1fr)}.party-score{padding:12px 16px}.party-notes{padding:15px}}
+@media(max-width:460px){.party-overview .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.party-overview .stat strong{white-space:normal}}
+.kit,.rowkit{flex-direction:column;align-items:flex-start;gap:5px}
+.equipment-main,.equipment-backpack{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.equipment-backpack{border-top:1px solid var(--line);padding-top:4px}
+.backpack-label{color:var(--mute);font-size:.69rem;margin-right:3px;white-space:nowrap}
+.equipment-backpack .item{width:21px;opacity:.8}
+.hero .equipment-backpack .item{width:26px}
+.equipment-backpack .itemtext,.hero .equipment-backpack .itemtext{width:auto}
+.equipment-neutral{margin-left:3px;padding-left:6px;border-left:1px solid var(--line)}
+.equipment-neutral img.item{border-radius:50%;aspect-ratio:1}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">看录像抓大处</div><div class="top-right"><span id="source" class="sub"></span><button id="export" type="button">导出 HTML</button></div></header>
+<div class="band"><div id="match-meta"></div><div id="result" class="result"></div></div>
+<section class="card hero" aria-label="个人概况" id="overview"></section>
+<section class="card section" aria-labelledby="board-title">
+<div class="heading"><h2 id="board-title">比赛走势与计分板</h2><span class="muted" id="perspective"></span></div>
+<div class="chartbox">
+<div class="charttop">
+<div class="tabs" id="metric-tabs" aria-label="走势指标"><button data-metric="Gold" aria-pressed="true">经济</button><button data-metric="XP" aria-pressed="false">经验</button></div>
+<div class="tabs" id="chart-view" aria-label="走势分组" hidden><button data-view="heroes" aria-pressed="true">按英雄</button><button data-view="teams" aria-pressed="false">阵营差</button></div>
+<output id="chart-readout"></output>
+</div>
+<div id="chart-layout" class="chart-layout">
+<div id="chart" class="chart" hidden></div>
+<aside id="hero-values" aria-labelledby="hero-value-title" hidden>
+<strong id="hero-value-title"></strong><ol id="hero-values-list"></ol>
+</aside>
+</div>
+<input id="seek" class="scrubber" type="range" min="0" value="0" aria-label="拖动比赛时间">
+<div id="hero-legend" aria-label="英雄曲线图例" hidden></div>
+<p id="chart-note" class="chartNote"></p>
+</div>
+<div class="timeline">
+<div class="viewtools"><h3>录像事件</h3><div class="tabs" id="filters" aria-label="录像事件分类"></div></div>
+<div id="event-list" class="eventlist" aria-label="录像事件列表" tabindex="0"></div>
+</div>
+<div id="scoreboard"></div>
+</section>
+<section class="card section" aria-labelledby="coach-title">
+<div class="heading"><h2 id="coach-title">表现点评</h2><span class="muted" id="coach-source"></span></div>
+<div id="coaching"></div>
+</section>
+<footer class="foot">赛后数据来自 OpenDota，录像事件与走势来自 Valve Source 2 录像的本地解析。交互图与数据已保存在此 HTML 中。参战率按（击杀 + 助攻）÷ 本方击杀计算。图片版权归 Valve。</footer>
+</main>
+<script id="report-data" type="application/json"><!--REPORT_JSON--></script>
+<script>
+"use strict";
+const r=JSON.parse(document.getElementById("report-data").textContent), get=id=>document.getElementById(id);
+const players=r.Players||[], events=r.Events||[], samples=r.Samples||[], me=players.find(p=>p.Slot===r.MySlot);
+const playerAt=slot=>players.find(p=>p.Slot===slot);
+const party=r.Party, ranked=party?.Scores||[], high=ranked[0], low=ranked.at(-1);
+const compared=ranked.length>=2&&!!playerAt(high?.Slot)&&!!playerAt(low?.Slot);
+const extremes=compared?[{row:high,label:"最高分",skin:"party-high",moment:"本局最吊操作"},{row:low,label:"最低分",skin:"party-low",moment:"本局最处操作"}]:[];
+const team=t=>t===2?"天辉":t===3?"夜魇":"阵营未知", tint=t=>t===2?"rad":t===3?"dire":"muted";
+const num=n=>n==null?"—":n.toLocaleString("zh-CN"), pair=(a,b)=>num(a)+" / "+num(b);
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const elt=(tag,text="",cls="")=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const add=(parent,tag,text,cls)=>parent.appendChild(elt(tag,text,cls));
+function picture(src,name,css){
+  if(!src){const box=elt("span",name.slice(0,4),css+" initial");box.title=name;return box}
+  const img=elt("img","",css);img.src=src;img.alt=name;img.title=name;return img;
+}
+const portrait=p=>picture((r.HeroImages||{})[p.Hero],p.HeroName,"portrait");
+function kit(p,css,showEmpty){
+  const box=elt("div","",css), list=p.Items||[];
+  if(!list.length){box.textContent=showEmpty?"装备数据缺失":"—";return box}
+  if(!list.some(Boolean)&&!showEmpty) {box.textContent="—";return box}
+  function iconFor(id, location){
+    const label=(r.ItemLabels||{})[id]||"装备 #"+id, src=(r.ItemImages||{})[id];
+    const icon=picture(src,label,src?"item":"item itemtext");if(!src)icon.textContent=label;
+    icon.title=location?label+" · "+location:label;
+    return icon;
+  }
+  const main=add(box,"div","","equipment-main");
+  main.setAttribute("role","group");
+  main.setAttribute("aria-label","主物品栏");
+  list.slice(0,6).forEach(id=>{
+    if(id)main.append(iconFor(id,""));
+    else if(showEmpty)main.append(elt("span","","item empty"));
+  });
+  if(list[9]){
+    const neutral=add(main,"span","","equipment-neutral");
+    neutral.append(iconFor(list[9],"中立物品"));
+  }
+  const spare=list.slice(6,9);
+  if(spare.some(Boolean)){
+    const backpack=add(box,"div","","equipment-backpack");
+    backpack.setAttribute("role","group");
+    backpack.setAttribute("aria-label","备用背包");
+    add(backpack,"span","背包","backpack-label").setAttribute("aria-hidden","true");
+    spare.forEach(id=>{
+      if(id)backpack.append(iconFor(id,"备用背包"));
+      else if(showEmpty)backpack.append(elt("span","","item empty"));
+    });
+  }
+  return box;
+}
+document.title="看录像抓大处 · "+r.ID;
+get("source").textContent=r.Replay?"已本地解析录像":"OpenDota 赛后数据";
+get("match-meta").textContent="比赛 #"+r.ID+"  ·  "+r.Date;
+add(get("result"),"span",r.Winner?team(r.Winner)+"胜利":"结果缺失","tag "+tint(r.Winner));
+const gameScore=add(get("result"),"span","","score");
+add(gameScore,"span",num(r.RadiantScore),"rad");add(gameScore,"span"," ∶ ","muted");add(gameScore,"span",num(r.DireScore),"dire");
+add(get("result"),"span",r.Duration>0?fmt(r.Duration):"时长缺失","tag");
+const hero=get("overview");
+function playerCard(parent,p){
+  const id=add(parent,"div","","identity");id.append(portrait(p));
+  const names=add(id,"div");add(names,"h1",p.HeroName);
+  const tags=add(names,"div","","identtags");add(tags,"span",p.Nickname||"昵称未公开");add(tags,"span",team(p.Team),"tag "+tint(p.Team));
+  add(tags,"span",p.Position?p.Position+" · 推定":"位置缺失","tag");
+  if(p.Position)tags.lastChild.title=p.PositionSource;
+  if(p.Level!=null)add(tags,"span",p.Level+" 级","tag");
+  if(r.Winner)add(tags,"span",r.Winner===p.Team?"胜利":"失利","tag "+(r.Winner===p.Team?"rad":"dire"));
+  const bottom=add(parent,"div","","hero-bottom"), stats=add(bottom,"div","","stats");
+  const statRows=[["杀 / 死 / 助",[p.K,p.D,p.A].map(num).join(" / ")],["正补 / 反补",pair(p.LastHits,p.Denies)],["终局净资产",num(p.Net)],["GPM / XPM",pair(p.GPM,p.XPM)],["英雄伤害",num(p.Damage)],["参战率",p.Participation==null?"—":p.Participation+"%"],["终局等级",num(p.Level)]];
+  statRows.forEach(([label,n])=>{const row=add(stats,"div","","stat");add(row,"small",label);add(row,"strong",n,label==="终局净资产"?"gold":"")});
+  const equipment=kit(p,"kit",true);equipment.setAttribute("aria-label","终局装备");bottom.append(equipment);
+}
+hero.className=compared?"party-overview":"card hero";
+hero.setAttribute("aria-label",compared?"开黑玩家对比":"个人概况");
+if(compared){
+  for(const {row,label,skin} of extremes){
+    const card=add(hero,"article","","card hero "+skin);
+    add(card,"span",label,"party-role");playerCard(card,playerAt(row.Slot));
+  }
+}else{
+  if(me)playerCard(hero,me);
+  else add(hero,"h1","比赛概况");
+  add(hero,"p",r.Identity,"identity-note");
+  const roster=add(hero,"div","","roster");
+  for(const side of [2,3]){
+    const row=add(roster,"div");add(row,"b",team(side),tint(side));
+    players.filter(p=>p.Team===side).forEach(p=>{const pic=portrait(p);if(p===me)pic.classList.add("selected");row.append(pic)});
+  }
+}
+if(r.Notice)add(hero,"p",r.Notice,"notice");
+get("perspective").textContent=(me?team(me.Team):"天辉")+"视角";
+const board=get("scoreboard");
+for(const side of [2,3]){
+  const squad=players.filter(p=>p.Team===side);
+  const caption=add(board,"div","","teamtitle");add(caption,"span",team(side)+(me?.Team===side?" · 你方":""),tint(side));
+  if(squad.length&&squad.every(p=>p.Net!=null))add(caption,"span","终局净资产 "+num(squad.reduce((a,p)=>a+p.Net,0)));
+  if(!squad.length){add(board,"p","该阵营数据缺失","muted");continue}
+  const wrap=add(board,"div","","tablewrap");wrap.tabIndex=0;wrap.setAttribute("aria-label",team(side)+"计分板，可横向滚动");
+  const table=add(wrap,"table","",side===3?"dire-table":""), head=add(add(table,"thead"),"tr");
+  ["英雄","杀 / 死 / 助","正补 / 反补","净资产","GPM / XPM","英雄伤害","装备"].forEach(t=>add(head,"th",t));
+  const body=add(table,"tbody");
+  for(const p of squad){
+    const row=add(body,"tr","",p===me?"myrow":""), name=add(row,"td");
+    name.append(portrait(p));
+    const text=add(name,"span",p.HeroName,"pname");
+    if(p.Level!=null)add(text,"small","Lv."+p.Level);
+    if(p===me)add(name,"span","你","me");
+    const rank=extremes.find(({row})=>row.Slot===p.Slot);
+    if(rank)add(name,"span",rank.label,"rank-badge "+rank.skin);
+    [[p.K,p.D,p.A].map(num).join(" / "),pair(p.LastHits,p.Denies),num(p.Net),pair(p.GPM,p.XPM),num(p.Damage)].forEach((t,i)=>add(row,"td",t,i===2?"gold":""));
+    add(row,"td").append(kit(p,"rowkit",false));
+  }
+}
+
+const ns="http://www.w3.org/2000/svg", svgTag=(tag,attrs)=>{const node=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));return node};
+const sign=me?.Team===3?-1:1, chart=get("chart"), seek=get("seek"), readout=get("chart-readout");
+const chartLayout=get("chart-layout"), chartView=get("chart-view");
+const heroLegend=get("hero-legend"), heroValues=get("hero-values"), heroValuesList=get("hero-values-list");
+seek.max=Math.max(1,r.Duration);seek.value=0;seek.disabled=!r.Duration;
+let metric="Gold",selected=0,svgState=null,activeEvent=0;
+const labels={Gold:"净资产差",XP:"经验差",Win:"胜率"};
+const heroMetrics={Gold:{key:"NetBySlot",label:"净资产"},XP:{key:"XPBySlot",label:"累计经验"}};
+const heroColors={
+  2:["#56b6ff","#5ee6bc","#c087ff","#fbd466","#e791b8"],
+  3:["#ff905e","#68dcf4","#a7d871","#8495ff","#f17376"]
+};
+const chartPlayers=[2,3].flatMap(side=>players.filter(p=>p.Team===side).map((p,i)=>({
+  player:p,color:heroColors[side][i%heroColors[side].length]
+})));
+function heroValue(sample,key,slot){
+  const value=sample?.[key]?.[slot];
+  return Number.isFinite(value)&&value>=0?value:null;
+}
+const hasHeroTimeline=chartPlayers.some(({player})=>samples.some(s=>
+  heroValue(s,"NetBySlot",player.Slot)!==null||heroValue(s,"XPBySlot",player.Slot)!==null
+));
+let chartMode=hasHeroTimeline?"heroes":"teams", focusedSlot=null;
+const winPoints=(r.WinProbability||[]).map(p=>({T:p.T,N:100*(sign===1?p.P:1-p.P)}));
+const winGap=45;
+const heroSampleGap=45;
+if(winPoints.length>=2){
+  const button=add(get("metric-tabs"),"button",labels.Win);
+  button.type="button";button.dataset.metric="Win";button.setAttribute("aria-pressed","false");
+}
+function setTime(t){
+  selected=Math.max(0,Math.min(r.Duration,t));seek.value=selected;
+  if(svgState?.inspectHeroes){
+    svgState.inspectHeroes(selected);
+    return;
+  }
+  const points=svgState?.points||[];
+  const win=metric==="Win";
+  let picked;
+  if(win){
+    const index=points.findLastIndex(p=>p.T<=selected);
+    const previous=points[index], next=points[index+1];
+    if(previous&&(previous.T===selected||(next&&next.T-previous.T<=winGap)))picked=previous;
+  }else{
+    picked=points.reduce((a,p)=>!a||Math.abs(p.T-selected)<Math.abs(a.T-selected)?p:a,null);
+  }
+  const value=picked&&(win?num(Math.round(picked.N*10)/10)+"%":(picked.N>0?"+":"")+num(picked.N));
+  readout.textContent=(r.Duration?fmt(selected)+" · ":"")+(picked?labels[metric]+" "+value+(picked.T===selected?"":"（"+fmt(picked.T)+" 样本）"):svgState?"此处无录像记录":"无可用曲线");
+  if(!svgState)return;
+  const {line,dot,x,y}=svgState;
+  line.setAttribute("x1",x(selected));line.setAttribute("x2",x(selected));
+  dot.setAttribute("visibility",picked?"visible":"hidden");
+  if(picked){dot.setAttribute("cx",x(picked.T));dot.setAttribute("cy",y(picked.N))}
+}
+function openPlot(label,minValue,maxValue,ticks,formatTick){
+  const w=Math.max(100,chart.clientWidth), h=chart.clientHeight, a=48,b=w-14,top=14,bottom=h-25;
+  const duration=Math.max(1,r.Duration);
+  const x=t=>a+t*(b-a)/duration, y=n=>top+(maxValue-n)*(bottom-top)/(maxValue-minValue);
+  const svg=svgTag("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":label+"随游戏时间变化"});
+  chart.append(svg);
+  for(const n of ticks){
+    const row=y(n);
+    svg.append(svgTag("line",{x1:a,y1:row,x2:b,y2:row,stroke:"#273445"}));
+    const tick=svgTag("text",{x:a-5,y:row+4,"text-anchor":"end"});
+    tick.textContent=formatTick(n);svg.append(tick);
+  }
+  const timeTicks=Math.max(2,Math.floor((b-a)/65));
+  const step=[60,120,180,300,600,900,1200,1800].find(s=>duration/s<=timeTicks)||Math.ceil(duration/timeTicks/60)*60;
+  for(let t=0;t<duration;t+=step){
+    const k=x(t);svg.append(svgTag("line",{x1:k,y1:top,x2:k,y2:bottom,stroke:"#293443","stroke-dasharray":"3 4"}));
+    const tick=svgTag("text",{x:k,y:h-8,"text-anchor":"middle"});tick.textContent=fmt(t);svg.append(tick);
+  }
+  const position=e=>{
+    const bounds=svg.getBoundingClientRect();
+    if(bounds.width>0)setTime(Math.round(((e.clientX-bounds.left)*w/bounds.width-a)*duration/(b-a)));
+  };
+  svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)position(e)});
+  svg.addEventListener("pointerdown",position);
+  return {svg,x,y,a,b,top,bottom,h};
+}
+function cursor(top,bottom){
+  return svgTag("line",{y1:top,y2:bottom,stroke:"#f3be64","stroke-dasharray":"4 4"});
+}
+function thousands(value){
+  return value===0?"0":(value<0?"−":"")+Math.round(Math.abs(value)/100)/10+"k";
+}
+function drawHeroes({key,label}){
+  const available=samples.filter(s=>chartPlayers.some(({player})=>heroValue(s,key,player.Slot)!==null));
+  chart.hidden=available.length<2;
+  get("chart-note").textContent=chart.hidden?"缺少足够的逐英雄录像采样。":
+    "录像采样 · 点击图例突出英雄，再点还原。悬停、点击或拖动时间查看数值。";
+  if(chart.hidden){setTime(selected);return}
+
+  heroValues.hidden=false;heroLegend.hidden=false;
+  get("hero-value-title").textContent=label+"排行";
+  heroValuesList.replaceChildren();heroLegend.replaceChildren();
+  const series=chartPlayers.map(({player,color})=>({
+    player,color,values:available.map(s=>heroValue(s,key,player.Slot))
+  }));
+  const peak=Math.max(1,...series.flatMap(s=>s.values));
+  const base=10**Math.floor(Math.log10(Math.max(1,peak/4)));
+  const step=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].map(n=>n*base).find(n=>n*4>=peak);
+  const {svg,x,y,top,bottom}=openPlot("英雄"+label,0,step*4,[0,step,step*2,step*3,step*4],num);
+  const lines=svgTag("g",{}), line=cursor(top,bottom), dots=svgTag("g",{});
+  svg.append(lines,line,dots);
+  for(const s of series){
+    const d=[];
+    for(const [i,value] of s.values.entries()){
+      if(value===null)continue;
+      const t=available[i].T, px=x(t), py=y(value);
+      const before=i>0&&s.values[i-1]!==null&&t-available[i-1].T<=heroSampleGap;
+      const after=i+1<s.values.length&&s.values[i+1]!==null&&available[i+1].T-t<=heroSampleGap;
+      d.push((before?"L":"M")+px+","+py);
+      if(!before&&!after)d.push("h.01");
+    }
+    s.path=svgTag("path",{d:d.join(" "),class:"hero-series","data-slot":s.player.Slot,"stroke-linecap":"round"});
+    s.path.style.setProperty("--series",s.color);
+    s.dot=svgTag("circle",{r:3.5,fill:s.color,stroke:"#111823","stroke-width":1,class:"hero-sample"});
+    lines.append(s.path);dots.append(s.dot);
+    s.hasData=d.length>0;
+    s.row=elt("li");s.row.style.setProperty("--series",s.color);
+    add(s.row,"span","","hero-series-key").setAttribute("aria-hidden","true");
+    add(s.row,"span",s.player.HeroName,"hero-value-name").title=s.player.HeroName;
+    s.number=add(s.row,"span","—","hero-value-number muted");
+  }
+
+  function highlight(){
+    const focus=series.find(s=>s.hasData&&s.player.Slot===focusedSlot);
+    for(const s of series){
+      const active=s===focus, dim=!!focus&&!active;
+      s.path.classList.toggle("is-focused",active);
+      s.path.classList.toggle("is-dimmed",dim);
+      s.dot.classList.toggle("is-dimmed",dim);
+      s.row.classList.toggle("is-focused",active);
+      s.button.setAttribute("aria-pressed",String(active));
+    }
+    if(focus){lines.append(focus.path);dots.append(focus.dot)}
+  }
+  for(const side of [2,3]){
+    const teamSeries=series.filter(s=>s.player.Team===side);
+    if(!teamSeries.length)continue;
+    const group=add(heroLegend,"div","","hero-team-legend");
+    add(group,"b",team(side),tint(side));
+    for(const s of teamSeries){
+      const button=add(group,"button");
+      s.button=button;button.type="button";button.disabled=!s.hasData;
+      button.style.setProperty("--series",s.color);
+      add(button,"span","","hero-series-key").setAttribute("aria-hidden","true");
+      button.append(portrait(s.player));
+      button.lastChild.setAttribute("aria-hidden","true");
+      add(button,"span",s.player.HeroName+(s.player===me?" · 你":""));
+      button.onclick=()=>{
+        focusedSlot=focusedSlot===s.player.Slot?null:s.player.Slot;
+        highlight();
+      };
+    }
+  }
+  highlight();
+  let lastIndex;
+  svgState={inspectHeroes(t){
+    const nearest=available.reduce((index,s,i)=>
+      Math.abs(s.T-t)<Math.abs(available[index].T-t)?i:index,0);
+    const sample=available[nearest];
+    const index=Math.abs(sample.T-t)<=heroSampleGap/2?nearest:-1;
+    const mark=x(index<0?t:sample.T);
+    line.setAttribute("x1",mark);line.setAttribute("x2",mark);
+    readout.textContent=fmt(t)+" · "+(index<0?"此处无录像采样":label+(sample.T===t?"":"（样本 "+fmt(sample.T)+"）"));
+    if(index===lastIndex)return;
+    lastIndex=index;
+    const ranked=series.map(s=>({s,value:s.values[index]??null}));
+    ranked.sort((a,b)=>(b.value??-1)-(a.value??-1)||a.s.player.Slot-b.s.player.Slot);
+    for(const {s,value} of ranked){
+      s.number.textContent=num(value);s.number.classList.toggle("muted",value===null);
+      s.dot.setAttribute("visibility",value===null?"hidden":"visible");
+      if(value!==null){
+        s.dot.setAttribute("cx",mark);s.dot.setAttribute("cy",y(value));
+      }
+      heroValuesList.append(s.row);
+    }
+  }};
+  setTime(selected);
+}
+function draw(){
+  const byHero=metric!=="Win"&&chartMode==="heroes";
+  chartView.hidden=metric==="Win"||!hasHeroTimeline;
+  chartLayout.classList.toggle("hero-layout",byHero);
+  heroLegend.hidden=true;
+  heroValues.hidden=true;
+  chart.replaceChildren();
+  svgState=null;
+  if(byHero){
+    drawHeroes(heroMetrics[metric]);
+    return;
+  }
+  const win=metric==="Win";
+  const points=win?winPoints:samples.filter(p=>p[metric]!=null).map(p=>({T:p.T,N:p[metric]*sign}));
+  chart.hidden=points.length<2;
+  get("chart-note").textContent=win?"Valve 录像原始胜率 · 50% 为分界。悬停、点击或拖动时间查看。":chart.hidden?"缺少足够的本地录像采样。":"录像采样 · 正值表示当前视角领先。悬停、点击或拖动时间查看。";
+  if(chart.hidden){setTime(selected);return}
+  const center=win?50:0, extent=win?50:Math.max(1,...points.map(p=>Math.abs(p.N)))*1.11;
+  const ticks=win?[100,75,50,25,0]:[extent*.86,0,-extent*.86];
+  const {svg,x,y,a,b,top,bottom,h}=openPlot(labels[metric],center-extent,center+extent,ticks,n=>{
+    if(win)return n+"%";
+    return (n>0?"+":"")+thousands(n);
+  });
+  const zero=y(center);
+  const baseline=svgTag("line",{x1:a,y1:zero,x2:b,y2:zero,stroke:"#455163"});svg.append(baseline);
+  const upper=svgTag("clipPath",{id:"upper"}), lower=svgTag("clipPath",{id:"lower"});
+  upper.append(svgTag("rect",{x:a,y:0,width:b-a,height:zero}));lower.append(svgTag("rect",{x:a,y:zero,width:b-a,height:h-zero}));
+  const def=svgTag("defs",{});def.append(upper,lower);svg.append(def);
+  const sections=[[]];
+  for(const p of points){
+    const last=sections.at(-1).at(-1);
+    if(win&&last&&p.T-last.T>winGap)sections.push([]);
+    sections.at(-1).push(p);
+  }
+  for(const group of sections){
+    if(group.length===1){
+      svg.append(svgTag("circle",{cx:x(group[0].T),cy:y(group[0].N),r:2,fill:"#e2e9f5"}));
+      continue;
+    }
+    const stroke=group.map((p,i)=>i&&win?"H"+x(p.T)+" V"+y(p.N):(i?"L":"M")+x(p.T)+","+y(p.N)).join(" ");
+    const area=stroke+" L"+x(group.at(-1).T)+","+zero+" L"+x(group[0].T)+","+zero+" Z";
+    svg.append(svgTag("path",{d:area,fill:"#70e2a5","fill-opacity":".23","clip-path":"url(#upper)"}),
+      svgTag("path",{d:area,fill:"#ff8b80","fill-opacity":".23","clip-path":"url(#lower)"}),svgTag("path",{d:stroke,class:"chartline"}));
+  }
+  const line=cursor(top,bottom), dot=svgTag("circle",{r:4,fill:"#f3be64"});
+  svg.append(line,dot);svgState={points,line,dot,x,y};
+  setTime(selected);
+}
+seek.addEventListener("input",()=>setTime(Number(seek.value)));
+document.querySelectorAll("button[data-metric]").forEach(b=>b.addEventListener("click",()=>{
+  metric=b.dataset.metric;document.querySelectorAll("button[data-metric]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()
+}));
+const modeButtons=chartView.querySelectorAll("button");
+modeButtons.forEach(b=>{
+  b.setAttribute("aria-pressed",String(b.dataset.view===chartMode));
+  b.addEventListener("click",()=>{
+    chartMode=b.dataset.view;
+    modeButtons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    draw();
+  });
+});
+new ResizeObserver(draw).observe(chartLayout);draw();
+
+const eventNames={kill:"击杀",reincarnate:"重生",objective:"地图目标",skill:"技能",item:"道具",purchase:"购买",rune:"神符",buyback:"买活"};
+let filter="key";
+const eventBox=get("event-list");
+const groups=[["key","关键事件"],["personal",compared?"对照玩家操作":"我的操作"],["all","全部"]];
+const eventByID=new Map(events.map(e=>[e.ID,e]));
+function filterEvents(){
+  eventBox.replaceChildren();
+  const selectedEvents=events.filter(e=>filter==="all"||(filter==="key"?["kill","objective","buyback","rune"].includes(e.Kind):e.Personal));
+  for(const e of selectedEvents){
+    const b=add(eventBox,"button");b.type="button";b.id="evt-"+e.ID;
+    b.setAttribute("aria-current",String(e.ID===activeEvent));add(b,"time",fmt(e.T));add(b,"span",eventNames[e.Kind]||e.Kind,"badge");
+    const desc=[e.Actor,e.Detail,e.Target].filter((t,i,a)=>t&&t!=="dota unknown"&&a.indexOf(t)===i).join(" · ");
+    add(b,"span",desc||team(e.Team));
+    b.onclick=()=>{activeEvent=e.ID;eventBox.querySelector("[aria-current=true]")?.setAttribute("aria-current","false");b.setAttribute("aria-current","true");setTime(e.T)};
+  }
+  if(!selectedEvents.length)add(eventBox,"p",r.Replay?"此分类暂无可呈现的事件。":"录像不可用，缺少可跳转的事件。");
+}
+function selectFilter(k){
+  filter=k;get("filters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===k)));filterEvents();
+}
+for(const [k,title] of groups){
+  if(k==="personal"&&!me&&!compared)continue;
+  const b=add(get("filters"),"button",title);b.type="button";b.dataset.filter=k;b.onclick=()=>selectFilter(k);
+}
+selectFilter("key");
+function cite(parent,c){
+  const e=eventByID.get(c.id), b=add(parent,"button",fmt(c.t),"cite");b.type="button";
+  if(e)b.title="已观察 · "+((eventNames[e.Kind]||e.Kind)+" "+[e.Actor,e.Detail,e.Target].filter(Boolean).join(" "));
+  b.onclick=()=>{
+    setTime(c.t);
+    if(e){
+      activeEvent=e.ID;selectFilter("all");const row=get("evt-"+e.ID);
+      row?.scrollIntoView({block:"nearest",behavior:"smooth"});row?.focus({preventScroll:true});
+    }else chart.parentNode.scrollIntoView({block:"center",behavior:"smooth"});
+  };
+}
+const coaching=get("coaching");
+function showPartyCoaching(){
+  const section=coaching.closest("section");
+  const boardSection=get("board-title").closest("section");
+  section.parentNode.insertBefore(section,boardSection);
+  get("coach-title").textContent="开黑点评";
+  const tied=compared&&(ranked[1].Total===high.Total||ranked.at(-2).Total===low.Total);
+  let heading="已匹配 "+party.Slots.length+" 人";
+  if(compared)heading="已评分 "+ranked.length+" 人"+(tied?" · 同分按比赛席位排序":"");
+  get("coach-source").textContent=heading;
+  if(r.CoachingNotice)add(coaching,"p",r.CoachingNotice,"notice");
+  for(const {row,label,skin,moment} of extremes){
+    const p=playerAt(row.Slot);
+    const card=add(coaching,"article","","party-review "+skin);
+    const scores=add(card,"div","","party-score");
+    add(scores,"h3",label+" · "+p.HeroName);
+    const rating=add(scores,"div",num(row.Total),"rating");add(rating,"small"," / 100");
+    row.Scores.forEach((points,i)=>{
+      const item=add(scores,"div","","metric"), name=add(item,"div","","metric-title");
+      add(name,"strong",r.Dimensions[i]);add(name,"span",points+" / "+r.Weights[i]);
+      const meter=add(item,"div","","meter");add(meter,"span").style.width=(100*points/r.Weights[i])+"%";
+    });
+    const notes=add(card,"div","","party-notes");
+    const detail=(party.Details||[]).find(d=>d.Slot===row.Slot);
+    if(!detail){add(notes,"p","对照点评等待生成。","muted");continue}
+    add(notes,"h3","本局总结");add(notes,"p",detail.Summary);
+    add(notes,"h3",moment);
+    if((detail.Moments||[]).length){
+      const list=add(notes,"ul");
+      for(const j of detail.Moments){const li=add(list,"li",j.text);for(const ref of j.evidence||[])cite(li,ref)}
+    }else add(notes,"p","缺少可核对的个人录像事件。","muted");
+    add(notes,"h3","下一局建议");
+    const next=add(notes,"ol");detail.Next.forEach(t=>add(next,"li",t));
+  }
+  if(compared){
+    const ranking=add(coaching,"details","","party-rank");add(ranking,"summary","全员评分");
+    const list=add(ranking,"ol");
+    for(const row of ranked){
+      const p=playerAt(row.Slot);
+      const li=add(list,"li",p.HeroName+" · "+(p.Nickname||"昵称未公开"));
+      add(li,"strong",row.Total+" / 100");
+    }
+  }
+}
+if(party)showPartyCoaching();
+else if(!r.Review)add(coaching,"p",r.CoachingNotice,"notice");
+else{
+  get("coach-source").textContent="AI 教练判断 · 点击时间核对已观察事件";
+  coaching.classList.add("coaching");
+  const scores=add(coaching,"div","","reviewcard");add(scores,"h3","教练评分");
+  const rating=add(scores,"div",num(r.Review.total),"rating");add(rating,"small"," / 100");
+  r.Review.sections.forEach((s,i)=>{
+    const row=add(scores,"div","","metric"), title=add(row,"div","","metric-title");
+    add(title,"strong",r.Dimensions[i]);add(title,"span",s.score+" / "+r.Weights[i],"gold");
+    const meter=add(row,"div","","meter");add(meter,"span").style.width=(100*s.score/r.Weights[i])+"%";
+    const body=add(row,"p",s.text);for(const ref of s.evidence||[])cite(body,ref);
+  });
+  const notes=add(coaching,"div","","reviewcard");
+  add(notes,"h3","本局总结");add(notes,"p",r.Review.summary,"summary");
+  for(const [heading,key,css] of [["做得好的地方","strengths","rad"],["优先复盘的失分","weaknesses","dire"]]){
+    add(notes,"h3",heading,css);
+    const judgments=r.Review[key]||[];
+    if(!judgments.length){add(notes,"p","本次点评未给出可核对的判断。","muted");continue}
+    const list=add(notes,"ul");
+    for(const j of judgments){const li=add(list,"li",j.text);for(const ref of j.evidence||[])cite(li,ref)}
+  }
+  add(notes,"h3","下一局练习","gold");const next=add(notes,"ol");r.Review.next.forEach(text=>add(next,"li",text));
+}
+// Save the original file with its full script and data, including when opened as file://.
+get("export").onclick=()=>{
+  const fresh=document.documentElement.cloneNode(true);
+  for(const id of ["match-meta","result","overview","chart","hero-values-list","hero-legend","filters","event-list","scoreboard","coaching"]){const node=fresh.querySelector("#"+id);node.replaceChildren();if(id==="coaching")node.className=""}
+  fresh.querySelector('button[data-metric="Win"]')?.remove();
+  fresh.querySelectorAll("button[data-metric]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.metric==="Gold")));
+  const url=URL.createObjectURL(new Blob(["<!doctype html>\n"+fresh.outerHTML],{type:"text/html;charset=utf-8"}));
+  const anchor=elt("a");anchor.href=url;anchor.download="Dota2-"+r.ID+"-复盘.html";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+</script>
+</body>
+</html>

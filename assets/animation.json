@@ -1,0 +1,18 @@
+{
+  "idle":        {"sheet":"desk-rest.png","row":0,"width":232,"height":256,"frames":4,"ms":920,"frameMS":[1560,145,170,1805]},
+  "dragging":    {"sheet":"desk-dragging.png","row":0,"width":244,"height":256,"frames":4,"ms":188},
+  "sleep":       {"sheet":"desk-rest.png","row":1,"width":232,"height":256,"frames":7,"ms":930,"loopFrom":3,"frameMS":[110,115,115,930,930,930,930]},
+  "wake":        {"sheet":"desk-rest.png","row":2,"width":232,"height":256,"frames":6,"ms":125,"frameMS":[115,135,125,135,115,140]},
+  "searching":   {"sheet":"desk-search-back.png","row":0,"width":256,"height":256,"frames":4,"ms":250,"frameMS":[250,210,320,220],"bubbleX":50},
+  "downloading": {"sheet":"desk-downloading.png","row":0,"width":256,"height":256,"frames":4,"ms":260,"bubbleX":64},
+  "watching":    {"sheet":"desk-watching.png","row":0,"width":256,"height":256,"frames":4,"ms":350,"bubbleX":64},
+  "scoring":     {"sheet":"desk-thinking.png","row":0,"width":218,"height":256,"frames":4,"ms":240,"frameMS":[860,80,115,105]},
+  "cached":      {"sheet":"desk-cached.png","row":0,"width":256,"height":256,"frames":4,"ms":188,"bubbleX":64},
+  "error":       {"sheet":"desk-error.png","row":0,"width":240,"height":256,"frames":4,"ms":315},
+  "claw":        {"sheet":"whale.png","row":10,"width":64,"height":64,"frames":6,"ms":115},
+  "pig-wait":    {"sheet":"pigs.png","row":0,"width":36,"height":32,"frames":8,"ms":120},
+  "pig-lift":    {"sheet":"pigs.png","row":1,"width":36,"height":32,"frames":6,"ms":90},
+  "pig-happy":   {"sheet":"pigs.png","row":2,"width":36,"height":32,"frames":8,"ms":145},
+  "smoke":       {"sheet":"effects.png","row":0,"width":64,"height":64,"frames":8,"ms":86},
+  "crown":       {"sheet":"effects.png","row":1,"width":64,"height":64,"frames":8,"ms":120}
+}
