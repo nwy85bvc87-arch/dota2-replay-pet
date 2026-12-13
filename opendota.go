@@ -12,12 +12,16 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/dotabuff/manta/dota"
 )
 
 const openDotaURL = "https://api.opendota.com/api"
+const openDotaEventLobby = 12 // lobby_type_event in OpenDota's lobby_type constants.
 
 type progress func(string)
 
@@ -113,7 +117,20 @@ func (s *services) recent(ctx context.Context, account uint64) ([]recentMatch, e
 	if issueCode(err) == "not-found" || (err == nil && len(matches) == 0) {
 		return nil, problem("no-public", "OpenDota 没有该账号的近期公开记录。请核对好友码和 Dota 2 的「公开比赛数据」设置。")
 	}
-	return matches, err
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(matches, recentMatch.isEvent), nil
+}
+
+func (m recentMatch) isEvent() bool {
+	switch dota.DOTA_GameMode(m.GameMode) {
+	case dota.DOTA_GameMode_DOTA_GAMEMODE_HW, dota.DOTA_GameMode_DOTA_GAMEMODE_XMAS,
+		dota.DOTA_GameMode_DOTA_GAMEMODE_EVENT, dota.DOTA_GameMode_DOTA_GAMEMODE_MUTATION,
+		dota.DOTA_GameMode_DOTA_GAMEMODE_BOT_CHALLENGE:
+		return true
+	}
+	return m.LobbyType == openDotaEventLobby
 }
 
 func (s *services) match(ctx context.Context, id uint64) (*matchDetails, error) {

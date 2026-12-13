@@ -4,8 +4,8 @@
 
 ## 下载与使用
 
-1. 前往 [GitHub Releases](https://github.com/nwy85bvc87-arch/dota2-replay-pet/releases/latest)，下载 `Dota2-ReplayPet-3.0.1-Windows-x64.zip`。
-2. 解压后运行 `Dota2-ReplayPet-3.0.1.exe`。支持 Windows 10/11 x64，无需安装或管理员权限。
+1. 前往 [GitHub Releases](https://github.com/nwy85bvc87-arch/dota2-replay-pet/releases/latest)，下载 `Dota2-ReplayPet-3.0.2-Windows-x64.zip`。
+2. 解压后运行 `Dota2-ReplayPet-3.0.2.exe`。支持 Windows 10/11 x64，无需安装或管理员权限。
 3. 首次使用时填写数字好友码或 SteamID64、比赛编号和自己的 AI API 密钥。可在设置中选择 DeepSeek 或其他 OpenAI 兼容服务。
 4. 将鼠标移到桌宠上输入比赛编号或录像链接，也可右键打开最近公开比赛和上次结算。选择「收起到任务栏」后，点击通知区域里的鲸鱼娘笑脸即可唤回。
 

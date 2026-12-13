@@ -35,6 +35,8 @@ type recentMatch struct {
 	ID         uint64 `json:"match_id"`
 	Start      int64  `json:"start_time"`
 	Hero       int    `json:"hero_id"`
+	GameMode   int    `json:"game_mode"`
+	LobbyType  int    `json:"lobby_type"`
 	Slot       int    `json:"player_slot"`
 	RadiantWin *bool  `json:"radiant_win"`
 	K          int    `json:"kills"`

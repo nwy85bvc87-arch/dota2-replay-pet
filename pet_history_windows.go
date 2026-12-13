@@ -114,7 +114,7 @@ func (p *petWindow) refreshRecent() {
 			} else {
 				p.panel.recent, p.panel.recentPage = valid, 0
 				if len(valid) == 0 {
-					p.panelStatus("OpenDota 暂无可选的比赛。")
+					p.panelStatus("暂无可选的近期比赛。活动模式已过滤。")
 				} else {
 					p.panelStatus(fmt.Sprintf("%d 场比赛 · 选择一场开始复盘", len(valid)))
 				}
