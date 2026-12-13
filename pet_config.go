@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-const petVersion = "3.0"
+const petVersion = "3.0.1"
 const parserVersion = "Manta v1.5.2"
 
 // Public is also the default for builds made directly with go build.

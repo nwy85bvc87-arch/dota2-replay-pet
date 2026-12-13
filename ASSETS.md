@@ -4,7 +4,9 @@
 
 `assets/approved` 保留 12 月 11 日动画基准的机台、待机角色、四个吊索姿势和两组小猪动作。Windows 画面复用基准的白雾、缩放、巡游和揭晓时间点。渲染前清掉样片占位字段，实际头像、Steam 昵称、评分和点评由同一个已核对的玩家席位提供。
 
-玩家卡使用 Valve Steam CDN 的 `dota_react/heroes/icons/` 原版小地图头像。127 张透明 PNG 保存在 `assets/artwork.zip` 的 `minimap/`，按英雄内部代号索引，保持原始宽高比并用最近邻放大。机台上方的点评栏显示 KDA、分数及 120–170 字正文。
+玩家卡使用 Valve 的原版小地图头像。128 张透明 PNG 保存在 `assets/artwork.zip` 的 `minimap/`，按英雄内部代号索引，保持原始宽高比并用最近邻放大。机台上方的点评栏显示 KDA、分数及 120–170 字正文。
+
+贝格至友（`npc_dota_hero_bex`）的报告头像与小地图头像取自 Dota 2 游戏包的 `panorama/images/heroes/` 和 `panorama/images/heroes/icons/`，从 Source 2 纹理解码为原尺寸 PNG。
 
 `assets/approved/review-portraits.png` 是点评框左侧的 4×2 透明半身像图集。上排是星星眼极度赞美、双手点赞、开心鼓掌、平和。下排是捂嘴偷笑、举红叉牌、下饭点赞、笑到飙泪。八张半身像都对齐气泡底边。点评模型返回 `expression`，程序校验白名单，再按当前玩家席位绘制对应图像。切换卡片时只读取已缓存的结果。初版绘制提示及定稿调整见 `assets/approved/review-portraits-prompt.md`。
 

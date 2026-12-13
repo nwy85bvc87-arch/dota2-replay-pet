@@ -267,7 +267,7 @@ func (compatibleProvider) Review(ctx context.Context, c modelConfig, r *scoreTea
 				facts = append(facts, fact{fmt.Sprintf("%d:%02d", e.T/60, e.T%60), e.Fact})
 			}
 		}
-		input = append(input, row{p.Slot, p.K, p.D, p.A, p.Total, p.HeroName, p.Band, facts, p.ReviewData, allowedReviewExpressions(&p)})
+		input = append(input, row{p.Slot, p.K, p.D, p.A, p.Total, heroName(p.Hero, p.HeroName), p.Band, facts, p.ReviewData, allowedReviewExpressions(&p)})
 	}
 	type correction struct {
 		Previous   petComment

@@ -139,11 +139,13 @@ var heroes = map[int]heroInfo{}
 var heroIDs = map[string]int{}
 var items = map[int]itemInfo{}
 var itemNames = map[string]string{}
+var abilityNames map[string]string
 
 func init() {
 	var list struct {
-		Heroes []heroInfo
-		Items  []itemInfo
+		Heroes    []heroInfo
+		Items     []itemInfo
+		Abilities map[string]string
 	}
 	if err := json.Unmarshal(catalogJSON, &list); err != nil {
 		panic(err)
@@ -154,6 +156,7 @@ func init() {
 	for _, item := range list.Items {
 		items[item.ID], itemNames[item.Code] = item, item.Name
 	}
+	abilityNames = list.Abilities
 }
 
 func heroName(id int, code string) string {
@@ -171,6 +174,9 @@ func labelCode(code string) string {
 		return heroes[id].Name
 	}
 	if name := itemNames[strings.TrimPrefix(code, "item_")]; name != "" && strings.HasPrefix(code, "item_") {
+		return name
+	}
+	if name := abilityNames[code]; name != "" {
 		return name
 	}
 	switch {

@@ -80,7 +80,7 @@ type winMonitor struct {
 const (
 	petClass         = "DotaReplayPet3.Sprite"
 	panelClass       = "DotaReplayPet3.Panel"
-	petAppTitle      = "Dota 2 录像分析 3.0"
+	petAppTitle      = "Dota 2 录像分析 " + petVersion
 	wmTimer          = 0x0113
 	wmJob            = 0x8003
 	wmMouseMove      = 0x0200

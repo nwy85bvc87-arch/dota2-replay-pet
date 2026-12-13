@@ -26,7 +26,10 @@ try {
 
     & $GoExe mod download
     if ($LASTEXITCODE -ne 0) { throw 'Dependency download failed.' }
-    $product = if ($Preview) { 'Dota2-ReplayPet-3.0-Preview' } else { 'Dota2-ReplayPet-3.0' }
+    $version = [regex]::Match((Get-Content -LiteralPath 'pet_config.go' -Raw), '(?m)^const petVersion = "(\d+\.\d+\.\d+)"').Groups[1].Value
+    if (!$version) { throw 'Could not read the release version from pet_config.go.' }
+    $product = "Dota2-ReplayPet-$version"
+    if ($Preview) { $product += '-Preview' }
     $linkFlags = if ($Preview) { '-s -w -H=windowsgui -X main.petEdition=preview' } else { '-s -w -H=windowsgui' }
     $exe = Join-Path $stage ($product + '.exe')
     if (!(Test-Path -LiteralPath (Join-Path $PSScriptRoot 'appicon_windows_amd64.syso') -PathType Leaf)) { throw 'The Windows app icon resource is missing. See README for icon generation.' }

@@ -496,7 +496,7 @@ func (p *petWindow) detailsPanel() {
 	}
 	s := p.result.Score.Players[p.selected]
 	w := p.panel.width
-	p.label(0, s.HeroName+"   "+s.reviewPrefix()+"   "+s.Band, 14, 44, w-28, 22)
+	p.label(0, heroName(s.Hero, s.HeroName)+"   "+s.reviewPrefix()+"   "+s.Band, 14, 44, w-28, 22)
 	p.label(0, publicRoleSource(s), 14, 69, w-28, 20)
 	for i, points := range s.Points {
 		reason := publicScoreText(s.Reasons[i])

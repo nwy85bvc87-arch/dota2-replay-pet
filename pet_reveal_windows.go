@@ -187,7 +187,7 @@ func (p *petWindow) paintReveal(s sceneProjection, t time.Duration) {
 			hero := s.heroBox(x, img)
 			d.sprite(img, img.Bounds(), hero.Min.X, hero.Min.Y, hero.Dx(), hero.Dy())
 		} else {
-			p.pixelText(s.box(x-67, 716, 134, 64), player.HeroName, s.size(20), uiText, 0x25|0x8000)
+			p.pixelText(s.box(x-67, 716, 134, 64), heroName(player.Hero, player.HeroName), s.size(20), uiText, 0x25|0x8000)
 		}
 		name := strings.Map(func(r rune) rune {
 			if r < 32 || r >= 0x202a && r <= 0x202e || r >= 0x2066 && r <= 0x2069 {
